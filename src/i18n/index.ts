@@ -13,7 +13,8 @@ function readInitialLocale(): Locale {
     // localStorage 不可用时继续探测系统语言
   }
   // SSR/预渲染环境无浏览器 API，默认中文
-  if (typeof navigator === 'undefined') return 'zh'
+  // （不能用 navigator 判断：Node 21+ 也有全局 navigator，但只有 userAgent）
+  if (typeof window === 'undefined') return 'zh'
   const lang = (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase()
   return lang.startsWith('zh') ? 'zh' : 'en'
 }
