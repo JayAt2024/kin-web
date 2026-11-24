@@ -117,6 +117,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   position: sticky;
   top: 0;
   z-index: 60;
+  /* 顶部延伸进刘海/状态栏安全区，让背景遮住透出的内容 */
+  padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid transparent;
   background: rgba(247, 245, 239, 0);
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
