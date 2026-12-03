@@ -4,6 +4,7 @@ import { useCopy } from '@/i18n'
 
 const t = useCopy()
 const perks = computed(() => t.value.pro.perks)
+const freeLimits = computed(() => t.value.pro.freeLimits)
 </script>
 
 <template>
@@ -16,14 +17,31 @@ const perks = computed(() => t.value.pro.perks)
           {{ t.pro.lead }}
         </p>
 
-        <ul class="pro__list">
-          <li v-for="perk in perks" :key="perk">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-              <path d="m3 8.4 3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" />
-            </svg>
-            {{ perk }}
-          </li>
-        </ul>
+        <div class="pro__compare">
+          <div class="pro__col">
+            <span class="mono pro__col-label">{{ t.pro.freeLabel }}</span>
+            <ul class="pro__col-list">
+              <li v-for="limit in freeLimits" :key="limit">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="M4.4 4.4l7.2 7.2M11.6 4.4l-7.2 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                {{ limit }}
+              </li>
+            </ul>
+          </div>
+
+          <div class="pro__col pro__col--pro">
+            <span class="mono pro__col-label">{{ t.pro.proLabel }}</span>
+            <ul class="pro__col-list">
+              <li v-for="perk in perks" :key="perk">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="m3 8.4 3.2 3.2L13 5" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                {{ perk }}
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <p class="pro__note">{{ t.pro.note }}</p>
       </div>
@@ -94,25 +112,64 @@ const perks = computed(() => t.value.pro.perks)
   color: var(--muted);
 }
 
-.pro__list {
+.pro__compare {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 24px;
-  margin: 28px 0 0;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.pro__col {
+  padding: 20px 22px;
+}
+
+.pro__col--pro {
+  border-left: 1px solid var(--line);
+  background: var(--accent-soft);
+}
+
+.pro__col-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted-soft);
+}
+
+.pro__col--pro .pro__col-label {
+  color: var(--accent-deep);
+}
+
+.pro__col-list {
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.pro__list li {
+.pro__col-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  font-size: 13.5px;
+  margin-bottom: 11px;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
-.pro__list svg {
-  color: var(--moss);
+.pro__col-list li:last-child {
+  margin-bottom: 0;
+}
+
+.pro__col-list svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--muted-soft);
+}
+
+.pro__col--pro .pro__col-list svg {
+  color: var(--accent);
 }
 
 .pro__note {
@@ -243,8 +300,13 @@ const perks = computed(() => t.value.pro.perks)
 }
 
 @media (max-width: 520px) {
-  .pro__list {
+  .pro__compare {
     grid-template-columns: 1fr;
+  }
+
+  .pro__col--pro {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 
   .pro__card {

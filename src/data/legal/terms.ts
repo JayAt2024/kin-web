@@ -6,7 +6,7 @@ export const termsDocs: Record<Locale, LegalDoc> = {
   zh: {
     eyebrow: 'LEGAL · TERMS',
     title: '服务条款',
-    updated: '最后更新：2026 年 11 月 5 日',
+    updated: '最后更新：2026 年 12 月 3 日',
     intro:
       '在使用今安记（Kin Health，以下简称「本应用」）之前，请仔细阅读本条款。下载、安装或使用本应用，即表示你已阅读、理解并同意本条款的全部内容。如果你不同意任何条款，请停止使用并卸载本应用。',
     sections: [
@@ -42,8 +42,19 @@ export const termsDocs: Record<Locale, LegalDoc> = {
         ],
       },
       {
+        id: 'subscription',
+        title: '四、功能版本与订阅',
+        items: [
+          '本应用提供免费版与 Pro 两个版本。免费版可永久使用基础记录功能，但有如下限额：最多创建 1 位家庭成员；每位成员最多 2 个疾病档案；全部成员合计最多 1 个计划（用药提醒与就诊计划共用该额度）；每个计划最多 2 个提醒时间。',
+          '超出免费额度的成员、疾病档案与计划不会被删除，但将保持只读状态——你可以随时查看，只是无法继续编辑；免费版第一位成员、每位成员的前几个疾病档案与第一个计划仍可正常编辑。',
+          '疾病档案的导出与导入（含从文件恢复成员与疾病）为 Pro 功能，免费版不可使用。',
+          'Pro 通过订阅解锁，包含：不限数量的家庭成员与疾病档案；不限数量的计划（用药提醒与就诊计划）与提醒时间；可编辑全部成员、疾病与记录；疾病档案导出与导入。',
+          '具体订阅方案、价格与试用期以 App Store 页面显示为准。订阅由 App Store 管理与扣款，可随时在系统「设置 → Apple 账户 → 订阅」中取消；取消或订阅到期后，应用回到免费版额度，超出额度的内容将变为只读，但我们不会删除你的任何数据。',
+        ],
+      },
+      {
         id: 'obligations',
-        title: '四、我们的义务',
+        title: '五、我们的义务',
         items: [
           '我们开发和运维本应用的义务是：如实地帮助用户记录用户主动提供的数据，并把数据保存在用户自己的设备上。',
           '除此之外的任何医疗层面的判断、建议与保障，均不在本应用的服务范围之内。',
@@ -55,7 +66,7 @@ export const termsDocs: Record<Locale, LegalDoc> = {
   en: {
     eyebrow: 'LEGAL · TERMS',
     title: 'Terms of Service',
-    updated: 'Last updated: November 5, 2026',
+    updated: 'Last updated: December 3, 2026',
     intro:
       'Please read these terms carefully before using Kin Health (the “App”). By downloading, installing, or using the App, you confirm that you have read, understood, and agreed to all of these terms. If you do not agree to any term, please stop using the App and uninstall it.',
     sections: [
@@ -91,8 +102,19 @@ export const termsDocs: Record<Locale, LegalDoc> = {
         ],
       },
       {
+        id: 'subscription',
+        title: '4. Feature Tiers and Subscription',
+        items: [
+          'The App offers a Free tier and a Pro tier. The Free tier includes the core recording features permanently, subject to the following limits: at most 1 family member; at most 2 condition files per member; at most 1 plan across all members combined (medication reminders and visit plans share this quota); and at most 2 reminder times per plan.',
+          'Members, condition files, and plans beyond the Free quota are not deleted, but become read-only — you can always view them, just not edit them. The first member, the first few condition files of each member, and the first plan remain fully editable in the Free tier.',
+          'Exporting and importing condition files (including restoring members and conditions from a file) is a Pro feature and is not available in the Free tier.',
+          'Pro unlocks via subscription and includes: unlimited family members and condition files; unlimited plans (medication reminders and visit plans) and reminder times; editing of all members, conditions, and records; and condition file export and import.',
+          'Actual plans, pricing, and trial periods are as shown on the App Store page. Subscriptions are managed and billed by the App Store and can be canceled anytime in Settings → Apple Account → Subscriptions. After cancellation or expiration, the App returns to the Free-tier quotas and content beyond them becomes read-only, but we never delete your data.',
+        ],
+      },
+      {
         id: 'obligations',
-        title: '4. Our Obligations',
+        title: '5. Our Obligations',
         items: [
           'Our obligation in developing and operating the App is to faithfully help the user record the data the user voluntarily provides, and to keep that data on the user’s own device.',
           'Any medical judgment, advice, or assurance beyond this is outside the scope of the App’s services.',
