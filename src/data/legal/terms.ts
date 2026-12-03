@@ -43,13 +43,13 @@ export const termsDocs: Record<Locale, LegalDoc> = {
       },
       {
         id: 'subscription',
-        title: '四、功能版本与订阅',
+        title: '四、免费用户与 Pro 订阅',
         items: [
-          '本应用提供免费版与 Pro 两个版本。免费版可永久使用基础记录功能，但有如下限额：最多创建 1 位家庭成员；每位成员最多 2 个疾病档案；全部成员合计最多 1 个计划（用药提醒与就诊计划共用该额度）；每个计划最多 2 个提醒时间。',
-          '超出免费额度的成员、疾病档案与计划不会被删除，但将保持只读状态——你可以随时查看，只是无法继续编辑；免费版第一位成员、每位成员的前几个疾病档案与第一个计划仍可正常编辑。',
-          '疾病档案的导出与导入（含从文件恢复成员与疾病）为 Pro 功能，免费版不可使用。',
-          'Pro 通过订阅解锁，包含：不限数量的家庭成员与疾病档案；不限数量的计划（用药提醒与就诊计划）与提醒时间；可编辑全部成员、疾病与记录；疾病档案导出与导入。',
-          '具体订阅方案、价格与试用期以 App Store 页面显示为准。订阅由 App Store 管理与扣款，可随时在系统「设置 → Apple 账户 → 订阅」中取消；取消或订阅到期后，应用回到免费版额度，超出额度的内容将变为只读，但我们不会删除你的任何数据。',
+          '本应用的使用分为免费用户与 Pro 付费用户。免费用户可永久使用基础记录功能，但有如下使用额度：最多创建 1 位家庭成员；每位成员最多 2 个疾病档案；全部成员合计最多 1 个计划（用药提醒与就诊计划共用该额度）；每个计划最多 2 个提醒时间。',
+          '超出使用额度的成员、疾病档案与计划不会被删除，但将保持只读状态——你可以随时查看，只是无法继续编辑；免费用户的第一位成员、每位成员的前几个疾病档案与第一个计划仍可正常编辑。',
+          '疾病档案的导出与导入（含从文件恢复成员与疾病）为 Pro 功能，免费用户不可使用。',
+          'Pro 付费用户通过订阅解锁，包含：不限数量的家庭成员与疾病档案；不限数量的计划（用药提醒与就诊计划）与提醒时间；可编辑全部成员、疾病与记录；疾病档案导出与导入。',
+          '具体订阅方案、价格与试用期以 App Store 页面显示为准。订阅由 App Store 管理与扣款，可随时在系统「设置 → Apple 账户 → 订阅」中取消；取消或订阅到期后，账户回到免费用户额度，超出额度的内容将变为只读，但我们不会删除你的任何数据。',
         ],
       },
       {
@@ -103,13 +103,13 @@ export const termsDocs: Record<Locale, LegalDoc> = {
       },
       {
         id: 'subscription',
-        title: '4. Feature Tiers and Subscription',
+        title: '4. Free Users and Pro Subscription',
         items: [
-          'The App offers a Free tier and a Pro tier. The Free tier includes the core recording features permanently, subject to the following limits: at most 1 family member; at most 2 condition files per member; at most 1 plan across all members combined (medication reminders and visit plans share this quota); and at most 2 reminder times per plan.',
-          'Members, condition files, and plans beyond the Free quota are not deleted, but become read-only — you can always view them, just not edit them. The first member, the first few condition files of each member, and the first plan remain fully editable in the Free tier.',
-          'Exporting and importing condition files (including restoring members and conditions from a file) is a Pro feature and is not available in the Free tier.',
-          'Pro unlocks via subscription and includes: unlimited family members and condition files; unlimited plans (medication reminders and visit plans) and reminder times; editing of all members, conditions, and records; and condition file export and import.',
-          'Actual plans, pricing, and trial periods are as shown on the App Store page. Subscriptions are managed and billed by the App Store and can be canceled anytime in Settings → Apple Account → Subscriptions. After cancellation or expiration, the App returns to the Free-tier quotas and content beyond them becomes read-only, but we never delete your data.',
+          'The App is used either as a free user or as a Pro paid subscriber. Free users can permanently use the core recording features, subject to the following quotas: at most 1 family member; at most 2 condition files per member; at most 1 plan across all members combined (medication reminders and visit plans share this quota); and at most 2 reminder times per plan.',
+          'Members, condition files, and plans beyond the quotas are not deleted, but become read-only — you can always view them, just not edit them. For free users, the first member, the first few condition files of each member, and the first plan remain fully editable.',
+          'Exporting and importing condition files (including restoring members and conditions from a file) is a Pro feature and is not available to free users.',
+          'Pro paid subscribers unlock via subscription: unlimited family members and condition files; unlimited plans (medication reminders and visit plans) and reminder times; editing of all members, conditions, and records; and condition file export and import.',
+          'Actual plans, pricing, and trial periods are as shown on the App Store page. Subscriptions are managed and billed by the App Store and can be canceled anytime in Settings → Apple Account → Subscriptions. After cancellation or expiration, the account returns to the free-user quotas and content beyond them becomes read-only, but we never delete your data.',
         ],
       },
       {
