@@ -1,8 +1,11 @@
-# 构建产物同时部署到两个目标：
-#   1. GitHub Pages（境外访问）
+# 多站点仓库的部署：sites/<site>/ → dist/<site>/，每个子站独立上线
+#   1. GitHub Pages（境外访问）：本仓库固定服务 kinhealth.jaytech.top
+#      —— GitHub Pages 一个仓库只能绑定一个自定义域名，albums 的 Pages 由
+#         独立仓库 JayAt2024/albums-web 构建发布（拉取本仓库源码只构建 albums）
 #   2. 阿里云 ECS（境内访问，Nginx 静态托管）
-# 域名：https://kinhealth.jaytech.top（阿里云云解析按境内/境外分线路）
-# 前置：仓库 Settings → Pages → Source 需选择 "GitHub Actions"
+#      —— kin 仍部署在 ECS_WEB_ROOT 根目录（与历史布局一致，Nginx 无需改动）
+#          albums 部署到 ECS_WEB_ROOT/albums（需要新增一个 server 块指向它）
+# 前置：仓库 Settings → Pages → Source 选择 "GitHub Actions"
 name: Deploy (GitHub Pages + ECS)
 
 on:
@@ -33,17 +36,19 @@ jobs:
       - run: npm ci
 
       # 部署模式构建：根路径 + 独立资源文件（区别于本地单文件模式）
+      # 产物：dist/hub、dist/kin、dist/albums
       - run: npm run build
         env:
           VITE_DEPLOY: 'true'
 
       - uses: actions/configure-pages@v5
 
+      # 本仓库的 Pages 站点是 kinhealth.jaytech.top，只上传 kin 站点产物
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist/kin
 
-      # 供 deploy-ecs job 下载
+      # 供 deploy-ecs job 下载（整个多站点产物）
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -62,6 +67,7 @@ jobs:
   # 需要配置仓库 Variables/Secrets 后才会执行：
   #   Variable: ENABLE_ECS_DEPLOY = true
   #   Secrets:  ECS_HOST / ECS_PORT / ECS_USER / ECS_WEB_ROOT / ECS_SSH_KEY
+  # ECS_WEB_ROOT 根目录继续放 kin 站点，albums 放在 ECS_WEB_ROOT/albums
   deploy-ecs:
     if: ${{ vars.ENABLE_ECS_DEPLOY == 'true' }}
     needs: build
@@ -79,9 +85,22 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -p "${{ secrets.ECS_PORT }}" "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Rsync dist to ECS
+      # kin：仍然同步到 ECS_WEB_ROOT 根目录
+      # --exclude /albums 防止 --delete 把同目录下的 albums 站点删掉
+      - name: Sync kin site
         run: |
+          rsync -az --delete --exclude '/albums' \
+            -e "ssh -p ${{ secrets.ECS_PORT }}" \
+            dist/kin/ \
+            "${{ secrets.ECS_USER }}@${{ secrets.ECS_HOST }}:${{ secrets.ECS_WEB_ROOT }}/"
+
+      # albums：同步到 ECS_WEB_ROOT/albums，Nginx 的 server 块 root 指向该目录
+      - name: Sync albums site
+        run: |
+          ssh -p "${{ secrets.ECS_PORT }}" \
+            "${{ secrets.ECS_USER }}@${{ secrets.ECS_HOST }}" \
+            "mkdir -p '${{ secrets.ECS_WEB_ROOT }}/albums'"
           rsync -az --delete \
             -e "ssh -p ${{ secrets.ECS_PORT }}" \
-            dist/ \
-            "${{ secrets.ECS_USER }}@${{ secrets.ECS_HOST }}:${{ secrets.ECS_WEB_ROOT }}/"
+            dist/albums/ \
+            "${{ secrets.ECS_USER }}@${{ secrets.ECS_HOST }}:${{ secrets.ECS_WEB_ROOT }}/albums/"

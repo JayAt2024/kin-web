@@ -1,10 +1,21 @@
-// 预渲染脚本：构建后运行，为每个路由生成含完整 HTML 的静态页面（利于 SEO）
-// 用法：node scripts/prerender.mjs（已挂到 npm run build 之后）
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// 预渲染脚本：为每个站点生成含完整 HTML 的静态页面（利于 SEO）
+// 每个站点在自己独立的 vite root 下渲染，产物写回 dist/<site>/
+// 用法：node scripts/prerender.mjs（已挂在 npm run build 之后）
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import vue from '@vitejs/plugin-vue'
 import { createServer } from 'vite'
 
-const routes = ['/', '/privacy', '/terms', '/disclaimer']
+const root = fileURLToPath(new URL('..', import.meta.url))
+const sitesDir = resolve(root, 'sites')
+const srcDir = resolve(root, 'src')
+
+// 站点 id = sites/ 下的目录名（registry.ts 是文件，不会被当成站点）
+const siteIds = readdirSync(sitesDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort()
 
 const MIME = {
   '.png': 'image/png',
@@ -14,27 +25,29 @@ const MIME = {
   '.svg': 'image/svg+xml',
 }
 
-// SSR 输出中的资源 src 是开发期地址（/src/assets/...），静态托管下不存在。
+// 与 vite base 对齐：部署为根路径，本地单文件模式为空前缀
+const base = (process.env.VITE_BASE || '').replace(/\/$/, '')
+
+// SSR 输出中的资源 src 是开发期地址（/assets/...），静态托管下不存在。
 // 部署模式（有 manifest）：映射为带 base 前缀的真实产物文件；
 // 本地单文件模式（无 manifest）：内联为 data URI
-function resolveAssetReplacer(base) {
+function createAssetReplacer(siteRoot, outDir) {
   let manifest = null
   try {
-    manifest = JSON.parse(readFileSync(resolve('dist/.vite/manifest.json'), 'utf-8'))
+    manifest = JSON.parse(readFileSync(resolve(outDir, '.vite/manifest.json'), 'utf-8'))
   } catch {
     // 单文件模式没有 manifest
   }
 
   if (manifest) {
     return (url) => {
-      const key = url.replace(/^\//, '')
-      const entry = manifest[key]
-      return entry ? `src="${base}/${entry.file}"` : `src="${base}${url}"`
+      const entry = manifest[url]
+      return entry ? `src="${base}/${entry.file}"` : `src="${base}/${url}"`
     }
   }
 
   return (url) => {
-    const file = resolve(`.${url}`)
+    const file = resolve(siteRoot, url)
     const ext = url.slice(url.lastIndexOf('.'))
     const mime = MIME[ext] ?? 'application/octet-stream'
     const data = readFileSync(file).toString('base64')
@@ -42,59 +55,81 @@ function resolveAssetReplacer(base) {
   }
 }
 
-function inlineAssets(html) {
-  const base = (process.env.VITE_BASE || '').replace(/\/$/, '')
-  const replaceSrc = resolveAssetReplacer(base)
-  // dev URL 可能带 base 前缀（如 /kin-web/src/assets/...），统一提取出 /src/assets/... 部分
-  return html.replace(/src="([^"]*\/src\/assets\/[^"]+)"/g, (_, url) => {
-    const clean = url.slice(url.indexOf('/src/assets/'))
+function inlineAssets(html, replaceSrc) {
+  // dev URL 可能带 base 前缀，统一提取出 /assets/ 之后的相对路径
+  return html.replace(/src="([^"]*\/assets\/[^"]+)"/g, (_, url) => {
+    const clean = url.slice(url.indexOf('/assets/') + 1)
     return replaceSrc(clean)
   })
 }
 
-const server = await createServer({
-  // 显式传入 base（与 CI 的 VITE_BASE 一致）：dev server 会把配置文件的 base 归一为 '/'，
-  // 导致预渲染 HTML 里的路由链接丢失 /kin-web/ 前缀
-  base: process.env.VITE_BASE || '/',
-  server: { middlewareMode: true },
-  appType: 'custom',
-  logLevel: 'error',
-})
+// 把路由 meta 的 title / description / og:url / canonical 注入静态 HTML（默认中文）
+function applyRouteMeta(page, metaText, url) {
+  const { title, description } = metaText
+  // meta 标签在模板里是多行书写，用 [\s\S]*? 跨行匹配；替换用函数形式避免 $ 转义
+  return page
+    .replace(/<title>.*<\/title>/, () => `<title>${title}</title>`)
+    .replace(/<meta\s+name="description"[\s\S]*?content="[^"]*"/, () => `<meta name="description" content="${description}"`)
+    .replace(/<meta\s+property="og:title"[\s\S]*?content="[^"]*"/, () => `<meta property="og:title" content="${title}"`)
+    .replace(/<meta\s+property="og:description"[\s\S]*?content="[^"]*"/, () => `<meta property="og:description" content="${description}"`)
+    .replace(/<meta\s+name="twitter:title"[\s\S]*?content="[^"]*"/, () => `<meta name="twitter:title" content="${title}"`)
+    .replace(/<meta\s+name="twitter:description"[\s\S]*?content="[^"]*"/, () => `<meta name="twitter:description" content="${description}"`)
+    .replace(/<meta\s+property="og:url"[\s\S]*?content="[^"]*"/, () => `<meta property="og:url" content="${url}"`)
+    .replace(/<link\s+rel="canonical"[\s\S]*?href="[^"]*"/, () => `<link rel="canonical" href="${url}"`)
+}
 
-try {
-  const { renderPage, routeMetaText, SITE_URL } = await server.ssrLoadModule('/src/prerender-entry.ts')
-  const template = readFileSync(resolve('dist/index.html'), 'utf-8')
+async function prerenderSite(site) {
+  const siteRoot = resolve(sitesDir, site)
+  const entry = resolve(siteRoot, 'prerender.ts')
+  if (!existsSync(entry)) return
 
-  // 把路由 meta 的 title / description / og:url / canonical 注入静态 HTML（默认中文）
-  function applyRouteMeta(page, route) {
-    const { title, description } = routeMetaText(route, 'zh')
-    const url = `${SITE_URL}${route === '/' ? '/' : route}`
-    // meta 标签在模板里是多行书写，用 [\s\S]*? 跨行匹配；替换用函数形式避免 $ 转义
-    return page
-      .replace(/<title>.*<\/title>/, () => `<title>${title}</title>`)
-      .replace(/<meta\s+name="description"[\s\S]*?content="[^"]*"/, () => `<meta name="description" content="${description}"`)
-      .replace(/<meta\s+property="og:title"[\s\S]*?content="[^"]*"/, () => `<meta property="og:title" content="${title}"`)
-      .replace(/<meta\s+property="og:description"[\s\S]*?content="[^"]*"/, () => `<meta property="og:description" content="${description}"`)
-      .replace(/<meta\s+name="twitter:title"[\s\S]*?content="[^"]*"/, () => `<meta name="twitter:title" content="${title}"`)
-      .replace(/<meta\s+name="twitter:description"[\s\S]*?content="[^"]*"/, () => `<meta name="twitter:description" content="${description}"`)
-      .replace(/<meta\s+property="og:url"[\s\S]*?content="[^"]*"/, () => `<meta property="og:url" content="${url}"`)
-      .replace(/<link\s+rel="canonical"[\s\S]*?href="[^"]*"/, () => `<link rel="canonical" href="${url}"`)
+  const outDir = resolve(root, 'dist', site)
+  const templatePath = resolve(outDir, 'index.html')
+  if (!existsSync(templatePath)) {
+    console.warn(`skip ${site}: dist/${site}/index.html 不存在，请先构建该站点`)
+    return
   }
 
-  for (const route of routes) {
-    const html = await renderPage(route)
-    // 用函数替换，避免渲染结果中的 $ 字符被当作特殊替换模式
-    const page = applyRouteMeta(
-      template.replace('<div id="app"></div>', () =>
-        `<div id="app">${inlineAssets(html)}</div>`,
-      ),
-      route,
-    )
-    const file = route === '/' ? 'dist/index.html' : `dist${route}/index.html`
-    mkdirSync(dirname(resolve(file)), { recursive: true })
-    writeFileSync(resolve(file), page)
-    console.log(`prerendered ${route} -> ${file}`)
+  const server = await createServer({
+    // 每个站点以 sites/<site>/ 为根：index.html、public/ 都按站点隔离
+    root: siteRoot,
+    base: base || '/',
+    plugins: [vue()],
+    resolve: { alias: { '@': srcDir } },
+    server: { middlewareMode: true },
+    appType: 'custom',
+    logLevel: 'error',
+  })
+
+  try {
+    const { renderPage, routeMetaText, PRERENDER_ROUTES, SITE_URL } =
+      await server.ssrLoadModule('/prerender.ts')
+    const template = readFileSync(templatePath, 'utf-8')
+    const replaceSrc = createAssetReplacer(siteRoot, outDir)
+
+    for (const route of PRERENDER_ROUTES) {
+      const html = await renderPage(route)
+      const url = `${SITE_URL}${route === '/' ? '/' : route}`
+      const page = applyRouteMeta(
+        template.replace('<div id="app"></div>', () =>
+          `<div id="app">${inlineAssets(html, replaceSrc)}</div>`,
+        ),
+        routeMetaText(route, 'zh'),
+        url,
+      )
+      const file =
+        route === '/'
+          ? resolve(outDir, 'index.html')
+          : resolve(outDir, route.replace(/^\//, ''), 'index.html')
+      mkdirSync(dirname(file), { recursive: true })
+      writeFileSync(file, page)
+      console.log(`prerendered ${site}${route === '/' ? '' : route} -> ${file.slice(root.length)}`)
+    }
+  } finally {
+    await server.close()
   }
-} finally {
-  await server.close()
+}
+
+for (const site of siteIds) {
+  await prerenderSite(site)
 }

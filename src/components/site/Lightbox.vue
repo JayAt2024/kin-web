@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
-import { useCopy } from '@/i18n'
 
-const props = defineProps<{ src: string; alt: string }>()
+// 共享组件：关闭按钮文案由调用方按站点字典传入
+const props = defineProps<{ src: string; alt: string; closeLabel: string }>()
 const emit = defineEmits<{ close: [] }>()
-
-const t = useCopy()
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') emit('close')
@@ -29,7 +27,7 @@ void props
 <template>
   <Teleport to="body">
     <div class="lightbox" role="dialog" aria-modal="true" @click.self="emit('close')">
-      <button class="lightbox__close" :aria-label="t.lightbox.close" @click="emit('close')">✕</button>
+      <button class="lightbox__close" :aria-label="closeLabel" @click="emit('close')">✕</button>
       <img class="lightbox__img" :src="src" :alt="alt" />
     </div>
   </Teleport>

@@ -1,12 +1,14 @@
 {
-  "name": "kin",
+  "name": "jaytech-sites",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "dev:hub": "SITE=hub vite",
+    "dev:albums": "SITE=albums vite",
+    "build": "vue-tsc -b && node scripts/build-sites.mjs",
+    "preview": "SITE=kin vite preview"
   },
   "dependencies": {
     "ant-design-vue": "^4.2.6",
