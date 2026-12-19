@@ -1,13 +1,13 @@
 import type { Locale } from '@/i18n'
 import type { LegalDoc } from './types'
 
-// Albums Saver 隐私政策：隐私口径以应用实际行为为准（本地处理、不上传照片）
+// 清图（Albums Cleaner）隐私政策：隐私口径以应用实际行为为准（本地处理、不上传照片）
 const zh: LegalDoc = {
   eyebrow: 'PRIVACY POLICY',
   title: '隐私政策',
   updated: '最后更新：2026 年 12 月 19 日',
   intro:
-    'Albums Saver（以下简称「本应用」）是一款在设备本地运行的相册清理工具。本政策说明本应用会访问哪些数据、数据存放在哪里，以及你可以如何控制这些数据。',
+    '清图（Albums Cleaner，以下简称「本应用」）是一款在设备本地运行的相册清理工具。本政策说明本应用会访问哪些数据、数据存放在哪里，以及你可以如何控制这些数据。',
   sections: [
     {
       id: 'data-access',
@@ -55,7 +55,7 @@ const en: LegalDoc = {
   title: 'Privacy Policy',
   updated: 'Last updated: December 19, 2026',
   intro:
-    'Albums Saver (the "App") is a photo library cleanup tool that runs on your device. This policy explains what data the App accesses, where it is stored, and how you stay in control.',
+    'Albums Cleaner (the "App") is a photo library cleanup tool that runs on your device. This policy explains what data the App accesses, where it is stored, and how you stay in control.',
   sections: [
     {
       id: 'data-access',

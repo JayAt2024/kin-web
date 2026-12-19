@@ -32,7 +32,7 @@ export const SITES: SiteMeta[] = [
     id: 'albums',
     host: 'albumssaver.jaytech.top',
     origin: 'https://albumssaver.jaytech.top',
-    brand: { zh: 'Albums Saver', en: 'Albums Saver' },
+    brand: { zh: '清图', en: 'Albums Cleaner' },
     summary: {
       zh: '相册清理工具：标记重要项目、查找重复照片、识别截图文字，确认后再删除，全程本地运行。',
       en: 'Photo cleanup for iPhone and iPad: mark important items, find duplicates, read screenshots, then delete only what you confirm — entirely on device.',

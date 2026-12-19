@@ -1,13 +1,13 @@
 import type { Locale } from '@/i18n'
 import type { LegalDoc } from './types'
 
-// Albums Saver 免责声明：说明清理结果与数据恢复的边界
+// 清图（Albums Cleaner）免责声明：说明清理结果与数据恢复的边界
 const zh: LegalDoc = {
   eyebrow: 'DISCLAIMER',
   title: '免责声明',
   updated: '最后更新：2026 年 12 月 19 日',
   intro:
-    '本页说明 Albums Saver 在清理结果、数据恢复与隐私方面的边界。使用本应用前请阅读，并自行完成必要的备份。',
+    '本页说明清图（Albums Cleaner）在清理结果、数据恢复与隐私方面的边界。使用本应用前请阅读，并自行完成必要的备份。',
   sections: [
     {
       id: 'result',
@@ -53,7 +53,7 @@ const en: LegalDoc = {
   title: 'Disclaimer',
   updated: 'Last updated: December 19, 2026',
   intro:
-    'This page explains the limits of Albums Saver regarding cleanup results, data recovery and privacy. Please read it and keep your own backup before use.',
+    'This page explains the limits of Albums Cleaner regarding cleanup results, data recovery and privacy. Please read it and keep your own backup before use.',
   sections: [
     {
       id: 'result',

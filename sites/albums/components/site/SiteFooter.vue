@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { HUB } from '../../../registry'
+import { useRouter } from 'vue-router'
 import { useSiteCopy } from '../../copy'
 
 const t = useSiteCopy()
-const hubUrl = HUB.origin
+const router = useRouter()
+
+// 任意页面点「返回首页」都回到根路由顶部
+async function backHome() {
+  if (router.currentRoute.value.path !== '/') {
+    await router.push('/')
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -33,7 +41,9 @@ const hubUrl = HUB.origin
 
     <div class="container footer__bottom">
       <span class="mono">© {{ new Date().getFullYear() }} {{ t.nav.brand }} · {{ t.footer.copyright }}</span>
-      <a class="mono footer__hub" :href="hubUrl">jaytech.top ↗</a>
+      <button type="button" class="mono footer__home" @click="backHome">
+        {{ t.footer.backHome }} ↑
+      </button>
     </div>
   </footer>
 </template>
@@ -96,7 +106,16 @@ const hubUrl = HUB.origin
   border-top: 1px solid var(--line);
 }
 
-.footer__hub:hover {
+.footer__home {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.footer__home:hover {
   color: var(--accent);
 }
 

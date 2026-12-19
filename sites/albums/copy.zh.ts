@@ -1,20 +1,19 @@
-// Albums Saver 中文文案字典
+// 清图（Albums Cleaner）中文文案字典
 const zh = {
   nav: {
-    brand: 'Albums Saver',
-    ariaHome: 'Albums Saver 首页',
+    brand: '清图',
+    ariaHome: '清图 首页',
     ariaNav: '页面导航',
     openMenu: '打开菜单',
     privacyPolicy: '隐私政策',
     termsOfService: '服务条款',
     sectionFeatures: '功能',
-    sectionPrivacy: '隐私',
     sectionPro: 'Pro',
     sectionFaq: '常见问题',
     status: 'iOS 17+ · iPhone / iPad',
   },
   hero: {
-    eyebrow: 'ALBUMS SAVER · 相册清理',
+    eyebrow: '清图 · 相册清理',
     titleLine1: '先标记要留的，',
     titleLine2: '再清理多余的。',
     lead: '把清理拆成几步：标记重要项目、找出重复、识别截图里的文字，最后统一确认删除。每一步都由你勾选决定，标记过的照片始终受保护。',
@@ -120,6 +119,7 @@ const zh = {
     disclaimer: '免责声明',
     note: '相册权限仅用于统计、查重、文字识别与删除确认；数据不出设备。',
     copyright: 'JayTech 出品',
+    backHome: '返回首页',
   },
   lightbox: {
     close: '关闭',
@@ -129,7 +129,7 @@ const zh = {
   legal: {
     back: '返回首页',
     toc: '目录',
-    disclaimer: '本页为法律文本，仅适用于 Albums Saver 应用与本站点；如有疑问可通过 App Store 产品页的「App 支持」联系我们。',
+    disclaimer: '本页为法律文本，仅适用于清图（Albums Cleaner）应用与本站点；如有疑问可通过 App Store 产品页的「App 支持」联系我们。',
     viewTerms: '阅读服务条款',
     viewDisclaimer: '阅读免责声明',
     viewPrivacy: '阅读隐私政策',

@@ -13,9 +13,9 @@ const t = useSiteCopy()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 
+// 隐私不再作为页内锚点，统一走 /privacy 页面；这里只保留可滚动的区块
 const sections = computed(() => [
   { id: 'features', label: t.value.nav.sectionFeatures },
-  { id: 'privacy', label: t.value.nav.sectionPrivacy },
   { id: 'pro', label: t.value.nav.sectionPro },
   { id: 'faq', label: t.value.nav.sectionFaq },
 ])

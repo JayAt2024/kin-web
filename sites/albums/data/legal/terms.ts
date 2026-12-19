@@ -1,13 +1,13 @@
 import type { Locale } from '@/i18n'
 import type { LegalDoc } from './types'
 
-// Albums Saver 服务条款
+// 清图（Albums Cleaner）服务条款
 const zh: LegalDoc = {
   eyebrow: 'TERMS OF SERVICE',
   title: '服务条款',
   updated: '最后更新：2026 年 12 月 19 日',
   intro:
-    '本条款是你与 Albums Saver 开发者之间关于使用本应用的约定。下载、安装或使用本应用，即表示你已阅读并同意本条款。',
+    '本条款是你与清图（Albums Cleaner）开发者之间关于使用本应用的约定。下载、安装或使用本应用，即表示你已阅读并同意本条款。',
   sections: [
     {
       id: 'license',
@@ -42,7 +42,7 @@ const zh: LegalDoc = {
       items: [
         '我们可能随系统版本更新调整功能或停止维护本应用；重大变更会在 App Store 更新说明中体现。',
         '如你违反本条款，你可以随时停止使用并删除本应用。',
-        '本条款适用中华人民共和国法律；争议应先行友好协商。',
+        '本条款适用你 Apple 账号所在国家或地区的法律法规；如发生争议，应先行友好协商。',
       ],
     },
   ],
@@ -54,7 +54,7 @@ const en: LegalDoc = {
   title: 'Terms of Service',
   updated: 'Last updated: December 19, 2026',
   intro:
-    'These terms govern your use of Albums Saver. By downloading, installing or using the App, you confirm that you have read and agree to them.',
+    'These terms govern your use of Albums Cleaner. By downloading, installing or using the App, you confirm that you have read and agree to them.',
   sections: [
     {
       id: 'license',
@@ -89,7 +89,7 @@ const en: LegalDoc = {
       items: [
         'Features may change or maintenance may stop alongside OS updates; significant changes will be described in App Store release notes.',
         'If you do not accept these terms, you may stop using the App and delete it at any time.',
-        'These terms are governed by the laws of the People’s Republic of China; disputes should first be resolved through good-faith discussion.',
+        'These terms are governed by the laws of the country or region associated with your Apple Account; disputes should first be resolved through good-faith discussion.',
       ],
     },
   ],

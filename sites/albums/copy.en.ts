@@ -1,22 +1,21 @@
 import type { Copy } from './copy.zh'
 
-// Albums Saver 英文文案字典
+// Albums Cleaner 英文文案字典
 const en: Copy = {
   nav: {
-    brand: 'Albums Saver',
-    ariaHome: 'Albums Saver home',
+    brand: 'Albums Cleaner',
+    ariaHome: 'Albums Cleaner home',
     ariaNav: 'Page navigation',
     openMenu: 'Open menu',
     privacyPolicy: 'Privacy',
     termsOfService: 'Terms',
     sectionFeatures: 'Features',
-    sectionPrivacy: 'Privacy',
     sectionPro: 'Pro',
     sectionFaq: 'FAQ',
     status: 'iOS 17+ · iPhone / iPad',
   },
   hero: {
-    eyebrow: 'ALBUMS SAVER · LIBRARY CLEANUP',
+    eyebrow: 'ALBUMS CLEANER · LIBRARY CLEANUP',
     titleLine1: 'Mark what you keep.',
     titleLine2: 'Clean up the rest.',
     lead: 'Cleanup is split into steps: mark important items, find duplicates, pull text out of screenshots, then confirm what to delete. Every step waits for your selection, and anything you marked stays protected.',
@@ -127,6 +126,7 @@ const en: Copy = {
     disclaimer: 'Disclaimer',
     note: 'Photo access is used only for space stats, duplicate matching, text recognition and deletion. Data stays on device.',
     copyright: 'Made by JayTech',
+    backHome: 'Back home',
   },
   lightbox: {
     close: 'Close',
@@ -137,7 +137,7 @@ const en: Copy = {
     back: 'Back to home',
     toc: 'Contents',
     disclaimer:
-      'This page is a legal document that applies only to the Albums Saver app and this site. If anything is unclear, reach us through App Support on the App Store product page.',
+      'This page is a legal document that applies only to the Albums Cleaner app and this site. If anything is unclear, reach us through App Support on the App Store product page.',
     viewTerms: 'Read the terms of service',
     viewDisclaimer: 'Read the disclaimer',
     viewPrivacy: 'Read the privacy policy',
