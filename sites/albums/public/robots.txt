@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://albumssaver.jaytech.top/sitemap.xml
+Sitemap: https://albumscleaner.jaytech.top/sitemap.xml

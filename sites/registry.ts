@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n'
 
-// 子站清单：新增一个子站（albumssaver 之后的站）只需要在这里加一项，
+// 子站清单：新增一个子站（albumscleaner 之后的站）只需要在这里加一项，
 // 聚合首页的卡片、SEO 文案、构建脚本都会自动跟随。
 export interface SiteMeta {
   /** 与 sites/<id>/ 目录同名，也是构建产物目录名 */
@@ -30,8 +30,8 @@ export const SITES: SiteMeta[] = [
   },
   {
     id: 'albums',
-    host: 'albumssaver.jaytech.top',
-    origin: 'https://albumssaver.jaytech.top',
+    host: 'albumscleaner.jaytech.top',
+    origin: 'https://albumscleaner.jaytech.top',
     brand: { zh: '清图', en: 'Albums Cleaner' },
     summary: {
       zh: '相册清理工具：标记重要项目、查找重复照片、识别截图文字，确认后再删除，全程本地运行。',
